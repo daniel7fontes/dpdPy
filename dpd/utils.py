@@ -147,7 +147,7 @@ def filterMP(x, w, M, P):
     return y
 
 
-def applyDPD(sigTx, model, bw, Fs, Fs_DPD, paramModel):
+def applyDPD(sigTx, model, bw, Fs, Fs_DPD, device, paramModel):
     """
     Apply the signal to a DPD model processing
     
@@ -215,7 +215,7 @@ def applyDPD(sigTx, model, bw, Fs, Fs_DPD, paramModel):
     # DPD application
     if model_name != "MP":
         model.eval()
-        sigTx_DPD = fitFilterNN(th.from_numpy(sigTx.copy()).to(sigTx.device).type(th.complex64), \
+        sigTx_DPD = fitFilterNN(th.from_numpy(sigTx.copy()).to(device).type(th.complex64), \
                                 model, paramModel, batchSize = 100, predict = True).detach().cpu().numpy()
 
     else:

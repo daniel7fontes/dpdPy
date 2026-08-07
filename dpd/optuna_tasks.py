@@ -422,7 +422,7 @@ def objective_rof_dpd(trial, data, paramOFDM, paramRoF, paramModel, paramTrain, 
     else:
         print("DPD model not in the list")
         
-    sigTx_DPD, gain_DPD = applyDPD(sigTx, model, Rs, Fs, Fs_DPD, paramModel)
+    sigTx_DPD, gain_DPD = applyDPD(sigTx, model, Rs, Fs, Fs_DPD, paramTrain.device, paramModel)
         
     if np.isnan(gain_DPD):
         EVM  = np.nan
