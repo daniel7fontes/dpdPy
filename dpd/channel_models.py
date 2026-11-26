@@ -22,7 +22,7 @@ from scipy.signal    import firwin, hilbert
 
 from optic.models.channels import linearFiberChannel
 from optic.models.devices  import mzm, photodiode
-from optic.dsp.core        import pnorm, signal_power
+from optic.dsp.core        import pnorm, signalPower
 from optic.dsp.coreGPU     import firFilter
 from optic.utils           import dBm2W
 
@@ -140,7 +140,7 @@ def RoF_channel(sigTx, paramRoF, gain_DPD = 0, filter_numtaps = 4096):
     t = np.arange(0, len(sigTx))*1/Fs
     sigTx_RF = np.real( sigTx * np.exp(1j * 2*pi * fc_e * t) )
     
-    gain_pre_MZM = paramMZM.Pin_MZM - 10*np.log10(1e3*signal_power(sigTx_RF))
+    gain_pre_MZM = paramMZM.Pin_MZM - 10*np.log10(1e3*signalPower(sigTx_RF))
     
     sigTx_RF = np.sqrt(10**((gain_pre_MZM + gain_DPD)/10)) * sigTx_RF
     sigTx_RF = np.clip(sigTx_RF, -paramMZM.Vpi/2, paramMZM.Vpi/2)
@@ -151,7 +151,7 @@ def RoF_channel(sigTx, paramRoF, gain_DPD = 0, filter_numtaps = 4096):
     
     # 3 - Optical fiber propagation
     hopt_tx = firwin(filter_numtaps, fc_e + 2*bw, fs = Fs)
-    sigTxo  = np.sqrt(signal_power(sigTxo)) * pnorm(firFilter(hopt_tx, sigTxo))
+    sigTxo  = np.sqrt(signalPower(sigTxo)) * pnorm(firFilter(hopt_tx, sigTxo))
     
     sigRxo = linearFiberChannel(sigTxo, paramFiber)
         

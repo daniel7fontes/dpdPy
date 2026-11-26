@@ -18,7 +18,7 @@ import torch as th
 
 from numba             import njit
 from scipy.signal      import firwin
-from optic.dsp.core    import clockSamplingInterp, signal_power, pnorm
+from optic.dsp.core    import clockSamplingInterp, signalPower, pnorm
 from optic.dsp.coreGPU import firFilter
 
 from dpd.train         import augmentFeatures
@@ -222,7 +222,7 @@ def applyDPD(sigTx, model, bw, Fs, Fs_DPD, device, paramModel):
         sigTx_DPD = filterMP(sigTx, model.w.ravel(), paramModel.M, paramModel.P)
 
     # Calc DPD gain
-    gain_DPD  = 10*np.log10(signal_power(sigTx_DPD) / signal_power(sigTx))
+    gain_DPD  = 10*np.log10(signalPower(sigTx_DPD) / signalPower(sigTx))
     
     # Signal resampling from Fs_DPD to Fs, filtering and power normalization
     sigTx_DPD = clockSamplingInterp(sigTx_DPD.reshape(-1, 1), Fs_DPD, Fs).ravel()
